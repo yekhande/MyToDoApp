@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../screens/completed_task_screen.dart';
 import '../screens/uncompleted_task_screen.dart';
+// lib/providers/theme_provider.dart
+// This file contains the StateProvider for the theme mode.
 
 final themeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.light);
 

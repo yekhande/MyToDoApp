@@ -1,7 +1,11 @@
+// lib/main.dart
+// This is the entry point of your application.
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:todoapp/providers/theme_provider.dart';
 import 'package:todoapp/screens/add_task_screen.dart';
+import 'package:todoapp/screens/dashboard_screen.dart';
 
 void main() {
   runApp(
@@ -18,7 +22,7 @@ class MyApp extends ConsumerWidget {
     final themeMode = ref.watch(themeProvider);
 
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
+      debugShowCheckedModeBanner: falsegit,
       title: 'My To-Do App',
       theme: ThemeData(
         primarySwatch: Colors.indigo,
@@ -31,7 +35,10 @@ class MyApp extends ConsumerWidget {
       ),
       themeMode: themeMode,
       home: const TasksScreen(),
-      routes: {'/addTask': (context) => const AddTaskScreen()},
+      routes: {
+        '/addTask': (context) => const AddTaskScreen(),
+        '/dashboard': (context) => const DashboardScreen(),
+      },
     );
   }
 }

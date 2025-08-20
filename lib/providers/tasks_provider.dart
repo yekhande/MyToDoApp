@@ -1,3 +1,4 @@
+// lib/providers/tasks_provider.dart
 // This file contains the StateNotifier for the task list.
 
 import 'dart:convert';
@@ -37,7 +38,12 @@ class TasksNotifier extends StateNotifier<List<Task>> {
   /// Adds a new task to the list.
   void addTask(String title) {
     if (title.trim().isNotEmpty) {
-      final newTask = Task(id: uuid.v4(), title: title);
+      final newTask = Task(
+        id: uuid.v4(),
+        title: title,
+        createdAt: DateTime.now(),
+        status: 'Uncompleted',
+      );
       state = [...state, newTask];
       _saveTasks();
     }
@@ -48,7 +54,18 @@ class TasksNotifier extends StateNotifier<List<Task>> {
     state = [
       for (final task in state)
         if (task.id == id)
-          Task(id: task.id, title: task.title, isCompleted: !task.isCompleted)
+          Task(
+            id: task.id,
+            title: task.title,
+            isCompleted: !task.isCompleted,
+            createdAt: task.createdAt,
+            completedAt: !task.isCompleted
+                ? DateTime.now()
+                : null, // Set completedAt timestamp
+            status: !task.isCompleted
+                ? 'Completed'
+                : 'Uncompleted', // Update status
+          )
         else
           task,
     ];
