@@ -20,7 +20,7 @@ class CompletedTasksScreen extends ConsumerWidget {
     if (completedTasks.isEmpty) {
       return const Center(
         child: Text(
-          'No completed tasks yet.',
+          'No completed tasks yet ||.',
           style: TextStyle(fontSize: 16, color: Colors.grey),
           textAlign: TextAlign.center,
         ),

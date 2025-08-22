@@ -22,7 +22,7 @@ class MyApp extends ConsumerWidget {
     final themeMode = ref.watch(themeProvider);
 
     return MaterialApp(
-      debugShowCheckedModeBanner: falsegit,
+      debugShowCheckedModeBanner: false,
       title: 'My To-Do App',
       theme: ThemeData(
         primarySwatch: Colors.indigo,
